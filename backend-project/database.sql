@@ -1,0 +1,48 @@
+CREATE DATABASE IF NOT EXISTS EPMS;
+USE EPMS;
+
+CREATE TABLE IF NOT EXISTS Users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS Department (
+  departmentCode VARCHAR(20) PRIMARY KEY,
+  departmentName VARCHAR(100) NOT NULL,
+  createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS Employee (
+  employeeNumber VARCHAR(20) PRIMARY KEY,
+  departmentCode VARCHAR(20) NOT NULL,
+  firstName VARCHAR(60) NOT NULL,
+  lastName VARCHAR(60) NOT NULL,
+  address VARCHAR(150) NOT NULL,
+  position VARCHAR(80) NOT NULL,
+  telephone VARCHAR(20) NOT NULL,
+  gender VARCHAR(10) NOT NULL,
+  hiredDate DATE NOT NULL,
+  createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (departmentCode) REFERENCES Department(departmentCode)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS Salary (
+  salaryId INT AUTO_INCREMENT PRIMARY KEY,
+  employeeNumber VARCHAR(20) NOT NULL,
+  grossSalary DECIMAL(12, 2) NOT NULL,
+  totalDeduction DECIMAL(12, 2) NOT NULL,
+  netSalary DECIMAL(12, 2) NOT NULL,
+  monthOfPayment DATE NOT NULL,
+  createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (employeeNumber) REFERENCES Employee(employeeNumber)
+    ON UPDATE CASCADE
+    ON DELETE CASCADE
+);
+
+INSERT INTO Users (username, password)
+VALUES ('admin', '$2a$10$6tcEPkVAuQ4yLpzxmMVTzOCSo2gAr4C5zbX6IF5sp.fkXlLQTTQdW')
+ON DUPLICATE KEY UPDATE username = username;
+  
